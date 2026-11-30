@@ -75,7 +75,7 @@ const DEMO_CREDENTIALS = {
 };
 
 export function App() {
-  const [isSignedIn, setIsSignedIn] = useState(true);
+  const [isSignedIn, setIsSignedIn] = useState(false);
   const [loginEnrollment, setLoginEnrollment] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
