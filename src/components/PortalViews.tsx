@@ -45,6 +45,45 @@ export type TabKey =
   | 'dissertation'
   | 'profile';
 
+export const UniversityNoticesPanel: React.FC = () => (
+  <aside className="no-print w-full shrink-0 xl:w-80">
+    <div className="sticky top-20 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div className="flex items-center gap-2">
+          <Bell className="h-4 w-4 text-[#0077C8]" />
+          <h2 className="text-base font-bold text-slate-900">
+            University Notices
+          </h2>
+        </div>
+        <span className="rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-[#0077C8]">
+          {NOTICES.length} Updates
+        </span>
+      </div>
+      <div className="mt-4 space-y-3">
+        {NOTICES.map((n) => (
+          <div
+            key={n.id}
+            className="rounded-xl border border-slate-100 bg-slate-50 p-3.5"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="rounded-md bg-sky-100 px-2 py-0.5 text-[10px] font-bold uppercase text-[#0077C8]">
+                {n.tag}
+              </span>
+              <span className="text-[11px] text-slate-400">{n.date}</span>
+            </div>
+            <h3 className="mt-1.5 text-xs font-bold text-slate-900">
+              {n.title}
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              {n.body}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </aside>
+);
+
 /* -------------------------------------------------------------------------- */
 /* 1. DASHBOARD OVERVIEW                                                      */
 /* -------------------------------------------------------------------------- */
