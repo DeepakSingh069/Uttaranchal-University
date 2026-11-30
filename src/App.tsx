@@ -32,6 +32,7 @@ import {
   OnlineExamsView,
   ProfileFeeView,
   type TabKey,
+  UniversityNoticesPanel,
 } from './components/PortalViews';
 import { OnlineExamSimulator } from './components/OnlineExamSimulator';
 
