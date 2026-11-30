@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   BookOpen,
   Eye,
@@ -81,7 +81,21 @@ export function App() {
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [activeTab, setActiveTab] = useState<TabKey>('dashboard');
+  const [isTabLoading, setIsTabLoading] = useState(false);
+  const tabTimerRef = useRef<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleTabChange = (nextTab: TabKey) => {
+    if (nextTab === activeTab && !isTabLoading) return;
+    if (tabTimerRef.current) {
+      window.clearTimeout(tabTimerRef.current);
+    }
+    setActiveTab(nextTab);
+    setIsTabLoading(true);
+    tabTimerRef.current = window.setTimeout(() => {
+      setIsTabLoading(false);
+    }, 380);
+  };
 
   const [assignments, setAssignments] =
     useState<AssignmentItem[]>(INITIAL_ASSIGNMENTS);
@@ -286,7 +300,7 @@ export function App() {
             return (
               <button
                 key={item.key}
-                onClick={() => setActiveTab(item.key)}
+                onClick={() => handleTabChange(item.key)}
                 className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                   active
                     ? 'bg-[#0077C8] text-white shadow-sm'
@@ -389,7 +403,7 @@ export function App() {
                   <button
                     key={item.key}
                     onClick={() => {
-                      setActiveTab(item.key);
+                      handleTabChange(item.key);
                       setMobileMenuOpen(false);
                     }}
                     className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold ${
@@ -494,7 +508,7 @@ export function App() {
               </p>
             </div>
             <button
-              onClick={() => setActiveTab('profile')}
+              onClick={() => handleTabChange('profile')}
               className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0077C8] text-xs font-extrabold text-white shadow-sm"
               title="View Student Profile"
             >
@@ -518,31 +532,63 @@ export function App() {
 
         {/* Page Content + Persistent University Notices (Side on Desktop, End on Phone) */}
         <main className="mx-auto w-full max-w-[1440px] flex-1 p-3.5 pb-24 sm:p-6 lg:p-8 lg:pb-8">
-          {activeTab === 'dashboard' && (
-            <DashboardView
-              assignments={assignments}
-              exams={exams}
-              onNavigate={setActiveTab}
-              onLaunchExam={setActiveExam}
-            />
-          )}
-          {activeTab === 'academics' && <AcademicsView />}
-          {activeTab === 'assignments' && (
-            <AssignmentsView
-              assignments={assignments}
-              onSubmitAssignment={handleSubmitAssignment}
-            />
-          )}
-          {activeTab === 'exams' && (
-            <OnlineExamsView exams={exams} onLaunchExam={setActiveExam} />
-          )}
-          {activeTab === 'dissertation' && (
-            <DissertationPlacementView
-              placements={placements}
-              onApplyDrive={handleApplyDrive}
-            />
-          )}
-          {activeTab === 'profile' && <ProfileFeeView />}
+          <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+            <div className="min-w-0 flex-1">
+              {isTabLoading ? (
+                <div className="space-y-5">
+                  <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <Loader2 className="h-5 w-5 animate-spin text-[#0077C8]" />
+                    <div>
+                      <p className="text-sm font-bold text-slate-900">
+                        Loading{' '}
+                        {NAV_ITEMS.find((n) => n.key === activeTab)?.label ??
+                          'Section'}
+                        ...
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        Fetching latest UU ERP records
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="h-32 animate-pulse rounded-2xl bg-slate-200/70" />
+                    <div className="h-32 animate-pulse rounded-2xl bg-slate-200/70" />
+                  </div>
+                  <div className="h-52 animate-pulse rounded-2xl bg-slate-200/70" />
+                </div>
+              ) : (
+                <>
+                  {activeTab === 'dashboard' && (
+                    <DashboardView
+                      assignments={assignments}
+                      exams={exams}
+                      onNavigate={handleTabChange}
+                      onLaunchExam={setActiveExam}
+                    />
+                  )}
+                  {activeTab === 'academics' && <AcademicsView />}
+                  {activeTab === 'assignments' && (
+                    <AssignmentsView
+                      assignments={assignments}
+                      onSubmitAssignment={handleSubmitAssignment}
+                    />
+                  )}
+                  {activeTab === 'exams' && (
+                    <OnlineExamsView exams={exams} onLaunchExam={setActiveExam} />
+                  )}
+                  {activeTab === 'dissertation' && (
+                    <DissertationPlacementView
+                      placements={placements}
+                      onApplyDrive={handleApplyDrive}
+                    />
+                  )}
+                  {activeTab === 'profile' && <ProfileFeeView />}
+                </>
+              )}
+            </div>
+
+            <UniversityNoticesPanel />
+          </div>
         </main>
       </div>
 
@@ -559,7 +605,7 @@ export function App() {
           return (
             <button
               key={item.key}
-              onClick={() => setActiveTab(item.key)}
+              onClick={() => handleTabChange(item.key)}
               className={`relative flex flex-col items-center gap-0.5 rounded-xl px-2.5 py-1 text-[10px] font-semibold transition ${
                 active ? 'text-[#0077C8]' : 'text-slate-500'
               }`}
