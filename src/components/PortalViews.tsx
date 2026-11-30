@@ -46,8 +46,8 @@ export type TabKey =
   | 'profile';
 
 export const UniversityNoticesPanel: React.FC = () => (
-  <aside className="no-print w-full shrink-0 xl:w-80">
-    <div className="sticky top-20 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+  <aside className="no-print w-full">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div className="flex items-center gap-2">
           <Bell className="h-4 w-4 text-[#0077C8]" />
@@ -59,7 +59,7 @@ export const UniversityNoticesPanel: React.FC = () => (
           {NOTICES.length} Updates
         </span>
       </div>
-      <div className="mt-4 space-y-3">
+      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
         {NOTICES.map((n) => (
           <div
             key={n.id}

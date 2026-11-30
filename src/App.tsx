@@ -533,7 +533,7 @@ export function App() {
 
         {/* Page Content + Persistent University Notices (Side on Desktop, End on Phone) */}
         <main className="mx-auto w-full max-w-[1440px] flex-1 p-3.5 pb-24 sm:p-6 lg:p-8 lg:pb-8">
-          <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+          <div className="flex flex-col gap-6">
             <div className="min-w-0 flex-1">
               {isTabLoading ? (
                 <div className="space-y-5">
