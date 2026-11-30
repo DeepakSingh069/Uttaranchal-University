@@ -588,7 +588,9 @@ export function App() {
               )}
             </div>
 
-            <UniversityNoticesPanel />
+            {activeTab === 'dashboard' && !isTabLoading && (
+              <UniversityNoticesPanel />
+            )}
           </div>
         </main>
       </div>
